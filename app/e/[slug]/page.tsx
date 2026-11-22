@@ -54,12 +54,16 @@ export default async function EventPage({ params }: EventPageProps) {
         <EventPublicHeader event={event} label="Galeria do evento" />
         {event.isActive ? (
           <>
-            <p className="mt-5 max-w-lg text-center text-slate-600">
-              Registre este momento e compartilhe sua foto com a família.
-            </p>
-            <Link href={`/e/${event.slug}/save-the-date`} className="mt-4 text-sm text-[var(--event-primary)] underline">
-              Save the date e confirmação de presença
-            </Link>
+            {event.galleryMessage ? (
+              <p className="mt-5 max-w-lg whitespace-pre-line text-center text-slate-600">
+                {event.galleryMessage}
+              </p>
+            ) : null}
+            {event.saveTheDateLinkLabel ? (
+              <Link href={`/e/${event.slug}/save-the-date`} className="mt-4 text-sm text-[var(--event-primary)] underline">
+                {event.saveTheDateLinkLabel}
+              </Link>
+            ) : null}
             <EventPhotoUploader eventId={event.id} eventSlug={event.slug} />
           </>
         ) : (

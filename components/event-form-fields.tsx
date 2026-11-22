@@ -11,6 +11,8 @@ import {
 export type EventFormValues = {
   instructions: string | null;
   whatsappMessage: string | null;
+  galleryMessage: string | null;
+  saveTheDateLinkLabel: string | null;
   location: string | null;
   mapsUrl: string | null;
   maxCompanions: number | null;
@@ -139,6 +141,22 @@ export function EventFormFields({
 
       <fieldset className="space-y-5 rounded-2xl border border-slate-200 p-4 sm:p-5">
         <legend className="px-2 text-sm font-semibold text-slate-800">Convite e save the date</legend>
+        <label className="block">
+          <span className="text-sm font-medium text-slate-700">Mensagem da galeria</span>
+          <textarea name="galleryMessage" rows={3} maxLength={1000}
+            defaultValue={defaultValues?.galleryMessage ?? ""}
+            placeholder="Ex.: Registre este momento e compartilhe sua foto com a família."
+            className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+          <span className="mt-2 block text-xs text-slate-500">Opcional. Texto exibido na página do evento, abaixo do cabeçalho. Deixe vazio para não exibir.</span>
+        </label>
+        <label className="block">
+          <span className="text-sm font-medium text-slate-700">Texto do link para o save the date</span>
+          <input name="saveTheDateLinkLabel" type="text" maxLength={200} autoComplete="off"
+            defaultValue={defaultValues?.saveTheDateLinkLabel ?? ""}
+            placeholder="Ex.: Save the date e confirmação de presença"
+            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+          <span className="mt-2 block text-xs text-slate-500">Opcional. Link exibido na página do evento para o save the date. Deixe vazio para não exibir o link.</span>
+        </label>
         <label className="block">
           <span className="text-sm font-medium text-slate-700">Orientações sobre o evento</span>
           <textarea name="instructions" rows={5} maxLength={5000}

@@ -1,6 +1,8 @@
 export type EventSummary = {
   musicUrl: string | null;
   instructions: string | null;
+  galleryMessage: string | null;
+  saveTheDateLinkLabel: string | null;
   location: string | null;
   mapsUrl: string | null;
   maxCompanions: number | null;

@@ -46,6 +46,8 @@ export default async function EditAdminEventPage({
           initialValues={{
             instructions: event.instructions,
             whatsappMessage: event.whatsappMessage,
+            galleryMessage: event.galleryMessage,
+            saveTheDateLinkLabel: event.saveTheDateLinkLabel,
             availabilityUntil: event.availabilityUntil,
             closingMessage: event.closingMessage,
             eventDate: event.eventDate,

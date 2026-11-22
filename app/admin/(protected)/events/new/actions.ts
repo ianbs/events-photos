@@ -18,6 +18,8 @@ export async function createEventAction(
     await createAdminEvent({
       instructions: String(formData.get("instructions") ?? ""),
       whatsappMessage: String(formData.get("whatsappMessage") ?? ""),
+      galleryMessage: String(formData.get("galleryMessage") ?? ""),
+      saveTheDateLinkLabel: String(formData.get("saveTheDateLinkLabel") ?? ""),
       availabilityUntil: String(formData.get("availabilityUntil") ?? ""),
       closingMessage: String(formData.get("closingMessage") ?? ""),
       eventDate: String(formData.get("eventDate") ?? ""),

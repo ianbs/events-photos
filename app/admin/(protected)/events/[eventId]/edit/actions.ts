@@ -19,6 +19,8 @@ export async function updateEventAction(
     await updateAdminEvent(eventId, {
       instructions: String(formData.get("instructions") ?? ""),
       whatsappMessage: String(formData.get("whatsappMessage") ?? ""),
+      galleryMessage: String(formData.get("galleryMessage") ?? ""),
+      saveTheDateLinkLabel: String(formData.get("saveTheDateLinkLabel") ?? ""),
       availabilityUntil: String(formData.get("availabilityUntil") ?? ""),
       closingMessage: String(formData.get("closingMessage") ?? ""),
       eventDate: String(formData.get("eventDate") ?? ""),

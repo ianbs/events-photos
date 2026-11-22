@@ -83,6 +83,8 @@ describe("admin event creation", () => {
       owner_id: "admin-id",
       instructions: null,
       whatsapp_message: null,
+      gallery_message: null,
+      save_the_date_link_label: null,
       closing_message: "Obrigado por compartilhar este momento conosco!",
       event_date: "2026-08-16",
       is_active: true,
@@ -187,6 +189,8 @@ describe("admin event update", () => {
     expect(update).toHaveBeenCalledWith({
       instructions: null,
       whatsapp_message: null,
+      gallery_message: null,
+      save_the_date_link_label: null,
       closing_message: "Obrigado por compartilhar este momento conosco!",
       event_date: "2026-08-16",
       is_active: false,

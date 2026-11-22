@@ -18,11 +18,13 @@ import { eventBrandingColorsSchema } from "@/lib/events/event-branding-policy";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 const eventColumns =
-  "id,name,slug,event_date,is_active,closing_message,photos_available_until,organizer_contact,location,maps_url,max_companions,instructions,whatsapp_message" as const;
+  "id,name,slug,event_date,is_active,closing_message,photos_available_until,organizer_contact,location,maps_url,max_companions,instructions,whatsapp_message,gallery_message,save_the_date_link_label" as const;
 
 export type AdminEvent = {
   instructions: string | null;
   whatsappMessage: string | null;
+  galleryMessage: string | null;
+  saveTheDateLinkLabel: string | null;
   location: string | null;
   mapsUrl: string | null;
   maxCompanions: number | null;
@@ -55,6 +57,8 @@ export type AdminEventSummary = AdminEvent & {
 type StoredAdminEvent = {
   instructions: string | null;
   whatsapp_message: string | null;
+  gallery_message: string | null;
+  save_the_date_link_label: string | null;
   location: string | null;
   maps_url: string | null;
   max_companions: number | null;
@@ -72,6 +76,8 @@ function mapAdminEvent(event: StoredAdminEvent): AdminEvent {
   return {
     instructions: event.instructions,
     whatsappMessage: event.whatsapp_message,
+    galleryMessage: event.gallery_message,
+    saveTheDateLinkLabel: event.save_the_date_link_label,
     availabilityUntil: event.photos_available_until,
     closingMessage: event.closing_message,
     eventDate: event.event_date,
@@ -110,6 +116,8 @@ function toStoredEventInput(input: EventInput) {
   return {
     instructions: input.instructions,
     whatsapp_message: input.whatsappMessage,
+    gallery_message: input.galleryMessage,
+    save_the_date_link_label: input.saveTheDateLinkLabel,
     closing_message: input.closingMessage,
     event_date: input.eventDate,
     is_active: input.isActive,
