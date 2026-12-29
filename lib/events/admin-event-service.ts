@@ -18,7 +18,7 @@ import { eventBrandingColorsSchema } from "@/lib/events/event-branding-policy";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 const eventColumns =
-  "id,name,slug,event_date,is_active,closing_message,photos_available_until,organizer_contact,location,maps_url,max_companions,instructions,whatsapp_message,gallery_message,save_the_date_link_label" as const;
+  "id,name,slug,event_date,is_active,closing_message,photos_available_until,organizer_contact,location,maps_url,show_location,max_companions,instructions,whatsapp_message,gallery_message,save_the_date_link_label" as const;
 
 export type AdminEvent = {
   instructions: string | null;
@@ -27,6 +27,7 @@ export type AdminEvent = {
   saveTheDateLinkLabel: string | null;
   location: string | null;
   mapsUrl: string | null;
+  showLocation: boolean;
   maxCompanions: number | null;
   availabilityUntil: string | null;
   closingMessage: string;
@@ -61,6 +62,7 @@ type StoredAdminEvent = {
   save_the_date_link_label: string | null;
   location: string | null;
   maps_url: string | null;
+  show_location: boolean;
   max_companions: number | null;
   closing_message: string;
   event_date: string;
@@ -86,6 +88,7 @@ function mapAdminEvent(event: StoredAdminEvent): AdminEvent {
     name: event.name,
     location: event.location,
     mapsUrl: event.maps_url,
+    showLocation: event.show_location,
     maxCompanions: event.max_companions,
     organizerContact: event.organizer_contact,
     slug: event.slug,
@@ -124,6 +127,7 @@ function toStoredEventInput(input: EventInput) {
     name: input.name,
     location: input.location,
     maps_url: input.mapsUrl,
+    show_location: input.showLocation,
     max_companions: input.maxCompanions,
     organizer_contact: input.organizerContact,
     photos_available_until: input.availabilityUntil,

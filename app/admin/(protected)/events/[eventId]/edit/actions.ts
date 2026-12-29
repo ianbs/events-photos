@@ -28,6 +28,7 @@ export async function updateEventAction(
       name: String(formData.get("name") ?? ""),
       location: String(formData.get("location") ?? ""),
       mapsUrl: String(formData.get("mapsUrl") ?? ""),
+      showLocation: formData.get("showLocation") === "on",
       maxCompanions: String(formData.get("maxCompanions") ?? ""),
       organizerContact: String(formData.get("organizerContact") ?? ""),
       slug: String(formData.get("slug") ?? ""),

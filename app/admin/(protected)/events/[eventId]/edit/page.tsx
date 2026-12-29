@@ -55,6 +55,7 @@ export default async function EditAdminEventPage({
             name: event.name,
             location: event.location,
             mapsUrl: event.mapsUrl,
+            showLocation: event.showLocation,
             maxCompanions: event.maxCompanions,
             organizerContact: event.organizerContact,
             slug: event.slug,

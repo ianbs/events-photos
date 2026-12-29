@@ -195,6 +195,7 @@ export type Database = {
           photos_available_until: string | null
           primary_color: string
           save_the_date_link_label: string | null
+          show_location: boolean
           slug: string
           whatsapp_message: string | null
         }
@@ -219,6 +220,7 @@ export type Database = {
           photos_available_until?: string | null
           primary_color?: string
           save_the_date_link_label?: string | null
+          show_location?: boolean
           slug: string
           whatsapp_message?: string | null
         }
@@ -243,6 +245,7 @@ export type Database = {
           photos_available_until?: string | null
           primary_color?: string
           save_the_date_link_label?: string | null
+          show_location?: boolean
           slug?: string
           whatsapp_message?: string | null
         }

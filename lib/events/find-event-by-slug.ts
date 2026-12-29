@@ -25,7 +25,7 @@ export const findEventBySlug = cache(async function findEventBySlug(
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id,name,slug,event_date,is_active,primary_color,accent_color,cover_storage_path,logo_storage_path,closing_message,photos_available_until,organizer_contact,location,maps_url,max_companions,instructions,music_storage_path,gallery_message,save_the_date_link_label",
+      "id,name,slug,event_date,is_active,primary_color,accent_color,cover_storage_path,logo_storage_path,closing_message,photos_available_until,organizer_contact,location,maps_url,show_location,max_companions,instructions,music_storage_path,gallery_message,save_the_date_link_label",
     )
     .eq("slug", slugResult.data)
     .maybeSingle();
@@ -63,8 +63,8 @@ export const findEventBySlug = cache(async function findEventBySlug(
     id: data.id,
     logoImageUrl: urls.logoImageUrl,
     name: data.name,
-    location: data.location,
-    mapsUrl: data.maps_url,
+    location: data.show_location ? data.location : null,
+    mapsUrl: data.show_location ? data.maps_url : null,
     maxCompanions: data.max_companions,
     organizerContact: data.organizer_contact,
     slug: data.slug,

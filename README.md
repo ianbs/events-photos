@@ -289,6 +289,8 @@ Os links de mensagem abrem `api.whatsapp.com/send` diretamente, evitando o redir
 
 Na criação e edição do evento, **Orientações sobre o evento** permite informar traje, horário de chegada e outras instruções no save the date, mantendo as quebras de linha. **Mensagem do WhatsApp** define o texto usado na recuperação de convites e no CSV. Use `{nome}`, `{evento}` e `{link}`; se o link for omitido, ele será acrescentado ao final. Um campo vazio usa a mensagem padrão. Também é possível ajustar a mensagem de um convidado antes de abrir o WhatsApp, apenas para aquele envio.
 
+Na criação e edição do evento, desmarque **Exibir localização e mapa** para ocultar o endereço e o botão **Abrir no mapa** das páginas públicas e da prévia dos links. Os dados continuam salvos e visíveis na administração. A migration `20261229120000_add_event_location_visibility.sql` deve ser aplicada antes do deploy.
+
 A prévia dos links no WhatsApp usa o nome do evento como título, com data, local e orientações na descrição. Sem orientações, o convite usa uma mensagem para reservar a data e confirmar presença. As páginas de convite e galeria geram metadados próprios no servidor; os códigos individuais e os nomes dos convidados não entram na prévia.
 
 **Excluir convidado** exige confirmação na interface e remove, em uma transação, o cadastro do convite e a resposta de presença. O código deixa de autorizar acesso. Fotos existentes são preservadas; o registro técnico de upload só é removido quando não possui fotos. A operação é restrita ao servidor administrativo e ao evento selecionado.

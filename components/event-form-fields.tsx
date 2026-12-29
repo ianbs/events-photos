@@ -15,6 +15,7 @@ export type EventFormValues = {
   saveTheDateLinkLabel: string | null;
   location: string | null;
   mapsUrl: string | null;
+  showLocation: boolean;
   maxCompanions: number | null;
   availabilityUntil: string | null;
   closingMessage: string;
@@ -112,6 +113,21 @@ export function EventFormFields({
           defaultValue={defaultValues?.eventDate}
           className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
         />
+      </label>
+
+      <label className="flex items-start gap-3 rounded-xl bg-slate-50 p-4">
+        <input
+          name="showLocation"
+          type="checkbox"
+          defaultChecked={defaultValues?.showLocation ?? true}
+          className="mt-0.5 h-5 w-5 accent-emerald-700"
+        />
+        <span>
+          <span className="block text-sm font-medium text-slate-700">Exibir localização e mapa</span>
+          <span className="mt-1 block text-xs text-slate-500">
+            Ao desmarcar, os convidados não verão o endereço nem o link do mapa. Os dados abaixo continuam salvos.
+          </span>
+        </span>
       </label>
 
       <label className="block">

@@ -67,6 +67,7 @@ export const createEventSchema = z.object({
   saveTheDateLinkLabel: optionalText(200).default(null),
   location: optionalText(500).default(null),
   mapsUrl: eventMapsUrlSchema.default(null),
+  showLocation: z.boolean().default(true),
   maxCompanions: z.preprocess(
     (value) => value === null || value === undefined || (typeof value === "string" && !value.trim())
       ? null : typeof value === "string" ? Number(value) : value,

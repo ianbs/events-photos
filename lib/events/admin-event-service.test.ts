@@ -92,6 +92,7 @@ describe("admin event creation", () => {
       organizer_contact: null,
       location: null,
       maps_url: null,
+      show_location: true,
       max_companions: null,
       photos_available_until: null,
       slug: "evento-de-teste",
@@ -110,6 +111,15 @@ describe("admin event creation", () => {
     const { createAdminEvent } = await import("./admin-event-service");
     await expect(createAdminEvent({ ...validInput, ...details })).resolves.toMatchObject(details);
     expect(insert).toHaveBeenCalledWith(expect.objectContaining(stored));
+  });
+
+  it("persists a disabled location without discarding the address", async () => {
+    const { client, insert } = createInsertClient({ data: { show_location: false }, error: null });
+    createAdminSupabaseClient.mockReturnValue(client);
+    const { createAdminEvent } = await import("./admin-event-service");
+    await expect(createAdminEvent({ ...validInput, location: "Salão Central", showLocation: false }))
+      .resolves.toMatchObject({ showLocation: false });
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ location: "Salão Central", show_location: false }));
   });
 
   it("persists invitation instructions and a WhatsApp message", async () => {
@@ -198,6 +208,7 @@ describe("admin event update", () => {
       organizer_contact: null,
       location: null,
       maps_url: null,
+      show_location: true,
       max_companions: null,
       photos_available_until: null,
       slug: "evento-atualizado",
